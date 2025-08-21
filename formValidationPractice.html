@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .namevalidation,
+        .emailvalidation{
+            display: none;
+            color: red;
+            font-size: 8px;
+        }
+        form{
+            margin-top: 5%;
+            margin-left: 20%;
+        }
+        fieldset{
+            width: 35%;
+            margin-left: 30%;
+            
+        }
+        legend{
+            text-align: center;
+            font-size: 18px;
+        }
+        .name,.email,.age{
+            border-radius: 3px;
+            border-style: groove;
+            border-color: rgb(84, 82, 82);
+        }
+        .btn{
+          padding: 10px;
+          border-style: groove;
+          background-color: green;
+          color: white;
+          border-radius: 10px;
+          border: none;
+        }
+        .btn:hover{
+          background-color: rgb(9, 190, 9);
+        }
+    </style>
+</head>
+<body>
+    <fieldset>
+        <legend>Form Validation</legend>
+          <form action="" id="f" name="f" >
+      <div>
+        <label for="name">Name</label>
+        <input type="text" id="name" name="name" onblur="FormValidation.nameValidation()" class="name" required />
+        <div class="namevalidation">Please provide a valid Name</div>
+      </div><br>
+      <div>
+        <label for="email">Email</label>
+        <input type="text" id="email" name="email" class="email" required/>
+        <div class="emailvalidation">Please provide a valid Email</div>
+      </div><br>
+      <div>
+        <label for="age">Date of Birth</label>
+        <input type="date" id="age" name="age" class="age"/>
+      </div><br>
+      <div>
+        <label for="city">City</label>
+        <select name="city" id="city">
+          <option value="">Please select a City</option>
+          <option value="Dhaka">Dhaka</option>
+          <option value="Khulna">Khulna</option>
+          <option value="Rajshahi">Rajshahi</option>
+          <option value="Barishal">Barishal</option>
+        </select>
+      </div><br>
+      <div class="radio-btn">
+        <label for="">Gender:</label>
+         <input type="radio" id="Male" name="gender" value="Male" class="gender-option" onclick="FormValidation.genderValidation()"/><label for="Male">Male</label>
+         <input type="radio" id="Female" name="gender" value="Female" class="gender-option" onclick="FormValidation.genderValidation()"/><label for="Female">Female</label>
+         <p id="error" style="color: red;"></p>
+      </div><br>
+
+      <div class="checkbox">
+        <label for="">Subjects:</label>
+        <input type="checkbox" id="Bangla" name="subjects" value="Bangla" /><label for="Bangla">
+          Bangla
+          
+         <input type="checkbox" id="English" name="subjects" value="English" /></label>
+       <label for="English">
+          English
+          
+        </label>
+        <input type="checkbox" id="Math" name="subjects" value="Math" /><label for="Math">
+          Math
+          
+        </label>
+        <input type="checkbox" id="ICT" name="subjects" value="ICT" /><label for="ICT">
+          ICT
+          
+        </label>
+      </div><br>
+      <div>
+        <label for="comment">Comment</label>
+        <textarea id="comment" name="comment"></textarea>
+      </div><br>
+      <div>
+        <input type="submit" class="btn"/>
+      </div>
+    </form>
+    </fieldset>
+    
+
+
+
+<script src="formValidationPractice.js"></script>
+<script>
+    FormValidation.formSubmit();
+    FormValidation.emailValidation();
+    FormValidation.genderValidation();
+</script>
+
+
+
+
+
+</body>
+</html>
